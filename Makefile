@@ -82,12 +82,12 @@ setupasv:
 
 # Test only the last 3 commits (quick test)
 testasv: setupasv
-	PYTHONPATH=benchmarks/.shim asv run -j 8 HEAD~3..HEAD
+	ASV_PYTHONPATH=$$PWD/benchmarks/.shim asv run -j 8 HEAD~3..HEAD
 	@make viewasv
 
 # Test all the commits since the beginning (full test)
 testasvfull: setupasv
-	PYTHONPATH=benchmarks/.shim asv run --skip-existing-commits -j 8 v1.0.0..HEAD
+	ASV_PYTHONPATH=$$PWD/benchmarks/.shim asv run --skip-existing-commits -j 8 v1.0.0..HEAD
 	@make testasv
 
 viewasv:
